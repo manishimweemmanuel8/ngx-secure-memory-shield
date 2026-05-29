@@ -15,7 +15,6 @@ export const enum ValueTag {
  */
 export class SecureFragment {
   readonly id: string;
-  readonly createdAt: number;
   readonly tag: ValueTag;
   readonly key: ObfuscationKey;
   readonly chunks: Uint8Array[];
@@ -31,7 +30,6 @@ export class SecureFragment {
     this.key = key;
     this.tag = tag;
     this.id = id;
-    this.createdAt = Date.now();
     this.totalLength = chunks.reduce((n, c) => n + c.length, 0);
   }
 

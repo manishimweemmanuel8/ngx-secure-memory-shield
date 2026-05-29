@@ -4,14 +4,12 @@
  */
 export class ObfuscationKey {
   readonly id: string;
-  readonly createdAt: number;
   destroyedAt: number | null = null;
   material: Uint8Array;
 
   private constructor(material: Uint8Array, id: string) {
     this.material = material;
     this.id = id;
-    this.createdAt = Date.now();
   }
 
   static generate(length: number): ObfuscationKey {
